@@ -24,7 +24,11 @@ class Payment(models.Model):
     date = models.DateField()
     payed_lesson = models.OneToOneField('material.Lesson', on_delete=models.CASCADE, blank=True, null=True)
     payed_course = models.OneToOneField('material.Course', on_delete=models.CASCADE, blank=True, null=True)
-    payment_type = models.CharField()
+    amount = models.DecimalField(max_digits=10, decimal_places=2)
+    payment_type = models.CharField(max_length=20, choices=[
+        ('cash', 'Наличные'),
+        ('cashless', 'Безналичные')
+    ])
 
     def __str__(self):
         return self.user.username
