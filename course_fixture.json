@@ -1,0 +1,20 @@
+[
+{
+    "model": "material.course",
+    "pk": 1,
+    "fields": {
+        "name": "Основы Python",
+        "preview": "demo_courses/python-basics.png",
+        "description": "Тестовый курс для начинающих: знакомство с переменными, типами данных и управлением ходом программы. Содержит два практических урока."
+    }
+},
+{
+    "model": "material.course",
+    "pk": 2,
+    "fields": {
+        "name": "Разработка API на Django REST Framework",
+        "preview": "demo_courses/django-rest-api.png",
+        "description": "Тестовый курс о создании REST API: от моделей и связей до сериализации и CRUD. Содержит три урока с примерами на Django и DRF."
+    }
+}
+]

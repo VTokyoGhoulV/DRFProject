@@ -1,0 +1,57 @@
+[
+{
+    "model": "material.lesson",
+    "pk": 1,
+    "fields": {
+        "name": "Переменные и типы данных",
+        "description": "Создаём переменные, изучаем строки, числа и логические значения. Практикуемся в преобразовании типов и выводе результатов.",
+        "preview_image": "lesson/preview_image/demo_python-basics_1.png",
+        "video_url": "https://example.com/videos/python-basics/variables-and-types.mp4",
+        "course": 1
+    }
+},
+{
+    "model": "material.lesson",
+    "pk": 2,
+    "fields": {
+        "name": "Условия и циклы",
+        "description": "Разбираем if, elif и else, а затем циклы for и while. Пишем небольшие программы с ветвлением и повторением действий.",
+        "preview_image": "lesson/preview_image/demo_python-basics_2.png",
+        "video_url": "https://example.com/videos/python-basics/conditions-and-loops.mp4",
+        "course": 1
+    }
+},
+{
+    "model": "material.lesson",
+    "pk": 3,
+    "fields": {
+        "name": "Модели и связи в Django",
+        "description": "Создаём модели курса и урока, связываем их через ForeignKey и разбираем получение связанных объектов через ORM.",
+        "preview_image": "lesson/preview_image/demo_django-rest-api_1.png",
+        "video_url": "https://example.com/videos/django-rest-api/models-and-relations.mp4",
+        "course": 2
+    }
+},
+{
+    "model": "material.lesson",
+    "pk": 4,
+    "fields": {
+        "name": "Сериализаторы и валидация данных",
+        "description": "Преобразуем объекты Django в JSON с помощью ModelSerializer. Выбираем поля и проверяем корректность входящих данных.",
+        "preview_image": "lesson/preview_image/demo_django-rest-api_2.png",
+        "video_url": "https://example.com/videos/django-rest-api/serializers-and-validation.mp4",
+        "course": 2
+    }
+},
+{
+    "model": "material.lesson",
+    "pk": 5,
+    "fields": {
+        "name": "CRUD: ViewSet и Generic-классы",
+        "description": "Реализуем создание, чтение, изменение и удаление объектов через ModelViewSet и Generic-классы. Проверяем ответы и коды состояния API.",
+        "preview_image": "lesson/preview_image/demo_django-rest-api_3.png",
+        "video_url": "https://example.com/videos/django-rest-api/crud-views.mp4",
+        "course": 2
+    }
+}
+]
