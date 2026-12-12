@@ -1,0 +1,57 @@
+[
+    {
+        "model": "users.payment",
+        "pk": 1,
+        "fields": {
+            "user": 1,
+            "date": "2026-12-03",
+            "payed_lesson": null,
+            "payed_course": 1,
+            "payment_type": "наличные"
+        }
+    },
+    {
+        "model": "users.payment",
+        "pk": 2,
+        "fields": {
+            "user": 1,
+            "date": "2026-12-04",
+            "payed_lesson": null,
+            "payed_course": 2,
+            "payment_type": "перевод на счет"
+        }
+    },
+    {
+        "model": "users.payment",
+        "pk": 3,
+        "fields": {
+            "user": 1,
+            "date": "2026-12-05",
+            "payed_lesson": 1,
+            "payed_course": null,
+            "payment_type": "перевод на счет"
+        }
+    },
+    {
+        "model": "users.payment",
+        "pk": 4,
+        "fields": {
+            "user": 1,
+            "date": "2026-12-06",
+            "payed_lesson": 3,
+            "payed_course": null,
+            "payment_type": "наличные"
+        }
+    },
+    {
+        "model": "users.payment",
+        "pk": 5,
+        "fields": {
+            "user": 1,
+            "date": "2026-12-07",
+            "payed_lesson": 5,
+            "payed_course": null,
+            "payment_type": "перевод на счет"
+        }
+    }
+]

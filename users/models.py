@@ -17,3 +17,22 @@ class User(AbstractUser):
     class Meta:
         verbose_name = 'Пользователь'
         verbose_name_plural = 'Пользователи'
+
+
+class Payment(models.Model):
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='payments')
+    date = models.DateField()
+    payed_lesson = models.OneToOneField('material.Lesson', on_delete=models.CASCADE, blank=True, null=True)
+    payed_course = models.OneToOneField('material.Course', on_delete=models.CASCADE, blank=True, null=True)
+    amount = models.DecimalField(max_digits=10, decimal_places=2)
+    payment_type = models.CharField(max_length=20, choices=[
+        ('cash', 'Наличные'),
+        ('cashless', 'Безналичные')
+    ])
+
+    def __str__(self):
+        return self.user.username
+
+    class Meta:
+        verbose_name = 'Платеж'
+        verbose_name_plural = 'Платежи'
