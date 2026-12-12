@@ -1,4 +1,3 @@
-from django.conf import settings
 from django.db import models
 
 
@@ -6,7 +5,6 @@ class Course(models.Model):
     name = models.CharField()
     preview = models.ImageField()
     description = models.TextField()
-    owner = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
 
     def __str__(self):
         return self.name
@@ -22,7 +20,6 @@ class Lesson(models.Model):
     preview_image = models.ImageField(upload_to='lesson/preview_image')
     video_url = models.URLField()
     course = models.ForeignKey(Course, on_delete=models.CASCADE)
-    owner = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
 
     def __str__(self):
         return self.name
