@@ -1,0 +1,44 @@
+Тесты CRUD уроков и подписок на курсы
+Django 6.1.3 | coverage.py 7.18.0 | SQLite (в памяти)
+
+Всего тестов — 25. Успешно — 25. Не пройдено — 0. Пропущено — 0.
+
+Покрытие строк кода приложений material и users без миграций и тестов
+
+Name                      Stmts   Miss  Cover   Missing
+-------------------------------------------------------
+material\__init__.py          0      0   100%
+material\admin.py             1      0   100%
+material\apps.py              3      0   100%
+material\models.py           34      3    91%   13, 29, 41
+material\paginators.py        5      0   100%
+material\serializers.py      29      0   100%
+material\urls.py              6      0   100%
+material\validators.py       26      1    96%   43
+material\views.py            69      3    96%   19, 26, 102
+users\__init__.py             0      0   100%
+users\admin.py                4      0   100%
+users\apps.py                 3      0   100%
+users\models.py              26      2    92%   15, 34
+users\permissions.py          7      0   100%
+users\serializers.py         31      8    74%   24-26, 37-39, 44-49
+users\urls.py                 4      0   100%
+users\views.py               28      4    86%   15-17, 29-31
+-------------------------------------------------------
+TOTAL                       276     21    92%
+
+Покрытие приложения material
+
+Name                      Stmts   Miss  Cover   Missing
+-------------------------------------------------------
+material\__init__.py          0      0   100%
+material\admin.py             1      0   100%
+material\apps.py              3      0   100%
+material\models.py           34      3    91%   13, 29, 41
+material\paginators.py        5      0   100%
+material\serializers.py      29      0   100%
+material\urls.py              6      0   100%
+material\validators.py       26      1    96%   43
+material\views.py            69      3    96%   19, 26, 102
+-------------------------------------------------------
+TOTAL                       173      7    96%
