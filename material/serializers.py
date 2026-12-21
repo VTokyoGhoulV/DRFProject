@@ -1,12 +1,14 @@
 from rest_framework import serializers
 
 from material.models import Lesson, Course
+from material.validators import UrlValidator, DescriptionValidator
 
 
 class LessonSerializer(serializers.ModelSerializer):
     class Meta:
         model = Lesson
         fields = '__all__'
+        validators = [UrlValidator(field="video_url"), DescriptionValidator(field="description")]
 
         extra_kwargs = {'owner': {'read_only': True}}
 
@@ -30,5 +32,6 @@ class CourseSerializer(serializers.ModelSerializer):
     class Meta:
         model = Course
         fields = '__all__'
+        validators = [DescriptionValidator(field="description")]
 
         extra_kwargs = {'owner': {'read_only': True}}
