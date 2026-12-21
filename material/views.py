@@ -1,7 +1,9 @@
 from rest_framework import viewsets, generics
+from rest_framework.decorators import action
 from rest_framework.permissions import IsAuthenticated
+from rest_framework.response import Response
 
-from material.models import Course, Lesson
+from material.models import Course, Lesson, Subscription
 from material.serializers import CourseSerializer, LessonSerializer
 from users.permissions import IsModerator
 
@@ -26,6 +28,23 @@ class CourseViewSet(viewsets.ModelViewSet):
             return Course.objects.all()
         else:
             return Course.objects.filter(owner=self.request.user)
+
+    @action(detail=True, methods=['post'])
+    def subscribe(self, request, pk=None):
+        user = self.request.user
+        course = self.get_object()
+
+        subscription = Subscription.objects.filter(user=user, course=course)
+
+        if subscription.exists():
+            subscription.delete()
+
+            return Response({"message": "Подписка удалена"})
+
+        else:
+            Subscription.objects.create(user=user, course=course)
+
+            return Response({"message": "Подписка добавлена"})
 
 
 class LessonCreateView(generics.CreateAPIView):
