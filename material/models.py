@@ -1,5 +1,6 @@
 from django.conf import settings
 from django.db import models
+from django.db.models.constraints import UniqueConstraint
 
 
 class Course(models.Model):
@@ -30,3 +31,17 @@ class Lesson(models.Model):
     class Meta:
         verbose_name = "Урок"
         verbose_name_plural = "Уроки"
+
+
+class Subscription(models.Model):
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
+    course = models.ForeignKey(Course, on_delete=models.CASCADE)
+
+    def __str__(self):
+        return f"{self.user.username} {self.course}"
+
+    class Meta:
+        verbose_name = "Подписка"
+        verbose_name_plural = "Подписки"
+
+        constraints = [UniqueConstraint(fields=["course", "user"], name="unique_course")]

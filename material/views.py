@@ -1,7 +1,10 @@
 from rest_framework import viewsets, generics
+from rest_framework.decorators import action
 from rest_framework.permissions import IsAuthenticated
+from rest_framework.response import Response
 
-from material.models import Course, Lesson
+from material.models import Course, Lesson, Subscription
+from material.paginators import MaterialPaginator
 from material.serializers import CourseSerializer, LessonSerializer
 from users.permissions import IsModerator
 
@@ -9,6 +12,7 @@ from users.permissions import IsModerator
 class CourseViewSet(viewsets.ModelViewSet):
     queryset = Course.objects.all()
     serializer_class = CourseSerializer
+    pagination_class = MaterialPaginator
 
     def get_permissions(self):
         if self.action in ['create', 'destroy']:
@@ -23,9 +27,26 @@ class CourseViewSet(viewsets.ModelViewSet):
 
     def get_queryset(self):
         if self.request.user.groups.filter(name='moderators').exists():
-            return Course.objects.all()
+            return Course.objects.all().order_by('id')
         else:
-            return Course.objects.filter(owner=self.request.user)
+            return Course.objects.filter(owner=self.request.user).order_by('id')
+
+    @action(detail=True, methods=['post'])
+    def subscribe(self, request, pk=None):
+        user = self.request.user
+        course = self.get_object()
+
+        subscription = Subscription.objects.filter(user=user, course=course)
+
+        if subscription.exists():
+            subscription.delete()
+
+            return Response({"message": "Подписка удалена"})
+
+        else:
+            Subscription.objects.create(user=user, course=course)
+
+            return Response({"message": "Подписка добавлена"})
 
 
 class LessonCreateView(generics.CreateAPIView):
@@ -40,12 +61,13 @@ class LessonCreateView(generics.CreateAPIView):
 class LessonListView(generics.ListAPIView):
     queryset = Lesson.objects.all()
     serializer_class = LessonSerializer
+    pagination_class = MaterialPaginator
 
     def get_queryset(self):
         if self.request.user.groups.filter(name='moderators').exists():
-            return Lesson.objects.all()
+            return Lesson.objects.all().order_by('id')
         else:
-            return Lesson.objects.filter(owner=self.request.user)
+            return Lesson.objects.filter(owner=self.request.user).order_by('id')
 
 
 class LessonDetailView(generics.RetrieveAPIView):
