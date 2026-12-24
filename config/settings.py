@@ -150,7 +150,8 @@ SPECTACULAR_SETTINGS = {
     'TITLE': 'Materials API',
     'DESCRIPTION': 'Course and Lessons API',
     'VERSION': '1.0.0',
-    'SERVE_INCLUDE_SCHEMA': False
+    'SERVE_INCLUDE_SCHEMA': False,
+    'COMPONENT_SPLIT_REQUEST': True,
 }
 
 # Настройки срока действия токенов

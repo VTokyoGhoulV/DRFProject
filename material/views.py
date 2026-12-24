@@ -1,4 +1,5 @@
-from rest_framework import viewsets, generics
+from drf_spectacular.utils import extend_schema, inline_serializer, extend_schema_view
+from rest_framework import viewsets, generics, serializers
 from rest_framework.decorators import action
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
@@ -9,6 +10,8 @@ from material.serializers import CourseSerializer, LessonSerializer
 from users.permissions import IsModerator
 
 
+@extend_schema_view(create=extend_schema(request={'multipart/form-data': CourseSerializer}),
+                    update=extend_schema(request={'multipart/form-data': CourseSerializer}),)
 class CourseViewSet(viewsets.ModelViewSet):
     queryset = Course.objects.all()
     serializer_class = CourseSerializer
@@ -31,6 +34,8 @@ class CourseViewSet(viewsets.ModelViewSet):
         else:
             return Course.objects.filter(owner=self.request.user).order_by('id')
 
+    @extend_schema(summary='Подписка и отписка от курса', request=None, responses={
+        200: inline_serializer(name='SubscriptionResponse', fields={'message': serializers.CharField()}), })
     @action(detail=True, methods=['post'])
     def subscribe(self, request, pk=None):
         user = self.request.user
@@ -49,6 +54,7 @@ class CourseViewSet(viewsets.ModelViewSet):
             return Response({"message": "Подписка добавлена"})
 
 
+@extend_schema_view(post=extend_schema(request={'multipart/form-data': LessonSerializer}), )
 class LessonCreateView(generics.CreateAPIView):
     queryset = Lesson.objects.all()
     serializer_class = LessonSerializer
@@ -81,6 +87,7 @@ class LessonDetailView(generics.RetrieveAPIView):
             return Lesson.objects.filter(owner=self.request.user)
 
 
+@extend_schema_view(put=extend_schema(request={'multipart/form-data': LessonSerializer}), )
 class LessonUpdateView(generics.UpdateAPIView):
     queryset = Lesson.objects.all()
     serializer_class = LessonSerializer
