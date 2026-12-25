@@ -1,14 +1,22 @@
-from rest_framework import viewsets, generics
+from django.urls import reverse
+from drf_spectacular.utils import extend_schema, inline_serializer, extend_schema_view
+from rest_framework import viewsets, generics, serializers
 from rest_framework.decorators import action
+from rest_framework.exceptions import ValidationError
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
+from rest_framework.status import HTTP_502_BAD_GATEWAY
+from stripe import StripeError
 
 from material.models import Course, Lesson, Subscription
 from material.paginators import MaterialPaginator
 from material.serializers import CourseSerializer, LessonSerializer
 from users.permissions import IsModerator
+from users.services import create_stripe_price, create_stripe_product, create_stripe_session
 
 
+@extend_schema_view(create=extend_schema(request={'multipart/form-data': CourseSerializer}),
+                    update=extend_schema(request={'multipart/form-data': CourseSerializer}), )
 class CourseViewSet(viewsets.ModelViewSet):
     queryset = Course.objects.all()
     serializer_class = CourseSerializer
@@ -31,6 +39,28 @@ class CourseViewSet(viewsets.ModelViewSet):
         else:
             return Course.objects.filter(owner=self.request.user).order_by('id')
 
+    @extend_schema(summary="Получение ссылки на оплату курса", request=None, responses={
+        200: inline_serializer(name="CheckoutResponse", fields={"payment_url": serializers.URLField()})})
+    @action(detail=True, methods=["post"])
+    def checkout(self, request, pk=None):
+        course = self.get_object()
+        amount_in_cents = int(course.price * 100)
+        if amount_in_cents < 50:
+            raise ValidationError("Цена курса не может быть ниже 50 центов")
+        else:
+            swagger_path = reverse("schema-swagger-ui")
+            redirect_url = request.build_absolute_uri(swagger_path)
+            try:
+                product = create_stripe_product(course)
+                price = create_stripe_price(product, amount_in_cents)
+                session = create_stripe_session(price, redirect_url, redirect_url)
+            except StripeError:
+                return Response({"detail": "Не удалось создать ссылку на оплату"}, status=HTTP_502_BAD_GATEWAY)
+
+        return Response({"payment_url": session.url})
+
+    @extend_schema(summary='Подписка и отписка от курса', request=None, responses={
+        200: inline_serializer(name='SubscriptionResponse', fields={'message': serializers.CharField()}), })
     @action(detail=True, methods=['post'])
     def subscribe(self, request, pk=None):
         user = self.request.user
@@ -49,6 +79,7 @@ class CourseViewSet(viewsets.ModelViewSet):
             return Response({"message": "Подписка добавлена"})
 
 
+@extend_schema_view(post=extend_schema(request={'multipart/form-data': LessonSerializer}), )
 class LessonCreateView(generics.CreateAPIView):
     queryset = Lesson.objects.all()
     serializer_class = LessonSerializer
@@ -81,6 +112,7 @@ class LessonDetailView(generics.RetrieveAPIView):
             return Lesson.objects.filter(owner=self.request.user)
 
 
+@extend_schema_view(put=extend_schema(request={'multipart/form-data': LessonSerializer}), )
 class LessonUpdateView(generics.UpdateAPIView):
     queryset = Lesson.objects.all()
     serializer_class = LessonSerializer

@@ -37,7 +37,7 @@ class CourseSerializer(serializers.ModelSerializer):
 
         extra_kwargs = {'owner': {'read_only': True}}
 
-    def get_is_subscribed(self, course):
+    def get_is_subscribed(self, course) -> bool:
         user = self.context['request'].user
 
         subscription = Subscription.objects.filter(user=user, course=course)
