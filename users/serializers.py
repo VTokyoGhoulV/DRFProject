@@ -1,3 +1,4 @@
+from drf_spectacular.utils import extend_schema_field
 from rest_framework import serializers
 from rest_framework.fields import SerializerMethodField
 from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
@@ -20,10 +21,15 @@ class UserSerializer(serializers.ModelSerializer):
             'id', 'email', 'username', 'first_name', 'last_name', 'mobile', 'city', 'avatar', 'payment_history'
         )
 
+    @extend_schema_field(PaymentSerializer(many=True))
     def get_payment_history(self, user):
         payment_history = user.payments.all().order_by('-date')
 
         return PaymentSerializer(payment_history, many=True, context=self.context).data
+
+
+class UserResponseSerializer(UserSerializer):
+    avatar = serializers.ImageField(allow_null=True, read_only=True)
 
 
 class UserRegistrationSerializer(serializers.ModelSerializer):

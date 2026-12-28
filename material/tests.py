@@ -1,10 +1,10 @@
 from io import BytesIO
 
+from PIL import Image
 from django.contrib.auth.models import Group
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import override_settings
 from django.urls import reverse
-from PIL import Image
 from rest_framework import status
 from rest_framework.test import APITestCase
 
@@ -18,7 +18,7 @@ class MaterialTestCase(APITestCase):
         self.user = User.objects.create_user(username='owner', email='owner@example.com')
         self.other_user = User.objects.create_user(username='other', email='other@example.com')
         self.moderator = User.objects.create_user(username='moderator', email='moderator@example.com')
-        self.course = Course.objects.create(name='test', preview='test', description='test', owner=self.user)
+        self.course = Course.objects.create(name='test', preview='test', description='test', owner=self.user, price=100)
         group = Group.objects.create(name='moderators')
         self.moderator.groups.add(group)
 
@@ -244,7 +244,7 @@ class SubscriptionTestCase(MaterialTestCase):
 
     def test_course_list_shows_subscription_for_each_course(self):
         other_course = Course.objects.create(
-            name='Second course', owner=self.user, description='test', preview='test.png',
+            name='Second course', owner=self.user, description='test', preview='test.png', price=100
         )
         Subscription.objects.create(user=self.user, course=self.course)
         self.client.force_authenticate(user=self.user)
