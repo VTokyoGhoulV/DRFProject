@@ -22,13 +22,15 @@ class User(AbstractUser):
 class Payment(models.Model):
     user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='payments')
     date = models.DateField()
-    payed_lesson = models.OneToOneField('material.Lesson', on_delete=models.CASCADE, blank=True, null=True)
-    payed_course = models.OneToOneField('material.Course', on_delete=models.CASCADE, blank=True, null=True)
+    payed_lesson = models.ForeignKey('material.Lesson', on_delete=models.CASCADE, blank=True, null=True)
+    payed_course = models.ForeignKey('material.Course', on_delete=models.CASCADE, blank=True, null=True)
     amount = models.DecimalField(max_digits=10, decimal_places=2)
     payment_type = models.CharField(max_length=20, choices=[
         ('cash', 'Наличные'),
         ('cashless', 'Безналичные')
     ])
+    stripe_session_id = models.CharField(max_length=255, blank=True, null=True, unique=True)
+
 
     def __str__(self):
         return self.user.username

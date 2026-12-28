@@ -1,3 +1,4 @@
+from django.db.models import Model
 from django.urls import reverse
 from drf_spectacular.utils import extend_schema, inline_serializer, extend_schema_view
 from rest_framework import viewsets, generics, serializers
@@ -53,7 +54,7 @@ class CourseViewSet(viewsets.ModelViewSet):
             try:
                 product = create_stripe_product(course)
                 price = create_stripe_price(product, amount_in_cents)
-                session = create_stripe_session(price, redirect_url, redirect_url)
+                session = create_stripe_session(price, redirect_url, redirect_url, request.user.id, course.pk)
             except StripeError:
                 return Response({"detail": "Не удалось создать ссылку на оплату"}, status=HTTP_502_BAD_GATEWAY)
 
