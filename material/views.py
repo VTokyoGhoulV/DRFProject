@@ -12,6 +12,7 @@ from stripe import StripeError
 from material.models import Course, Lesson, Subscription
 from material.paginators import MaterialPaginator
 from material.serializers import CourseSerializer, LessonSerializer
+from material.tasks import send_course_update
 from users.permissions import IsModerator
 from users.services import create_stripe_price, create_stripe_product, create_stripe_session
 
@@ -79,6 +80,10 @@ class CourseViewSet(viewsets.ModelViewSet):
 
             return Response({"message": "Подписка добавлена"})
 
+    def perform_update(self, serializer):
+        course = serializer.save()
+        send_course_update.delay_on_commit(course.pk)
+
 
 @extend_schema_view(post=extend_schema(request={'multipart/form-data': LessonSerializer}), )
 class LessonCreateView(generics.CreateAPIView):
@@ -123,6 +128,10 @@ class LessonUpdateView(generics.UpdateAPIView):
             return Lesson.objects.all()
         else:
             return Lesson.objects.filter(owner=self.request.user)
+
+    def perform_update(self, serializer):
+        lesson = serializer.save()
+        send_course_update.delay_on_commit(lesson.course_id)
 
 
 class LessonDeleteView(generics.DestroyAPIView):
